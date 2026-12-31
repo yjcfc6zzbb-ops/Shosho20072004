@@ -478,4 +478,30 @@ G.map(([title,re])=>{const list=S.map((x,i)=>[x[0],i]).filter(([n,i])=>!used.has
 el('h3',w,'','رسمتلك');el('button',el('div',w,'g'),'','رسومات من حروف').onclick=worlds;
 const b=el('button',d.querySelector('footer'),'','الرئيسية');d.getElementById('nx').before(b);b.onclick=()=>{home.hidden=false};
 })();
-</script></body></html>
+</script>
+<script id="SHOSHO_FIXED_SONGS_FINAL">
+(()=> {
+  const place = () => {
+    const b = document.querySelector('[aria-label="افتحي قسم أغانينا"]');
+    if (!b) return;
+    document.body.appendChild(b);
+    const css = {
+      position:'fixed', top:'calc(env(safe-area-inset-top) + 10px)',
+      left:'12px', right:'auto', bottom:'auto', zIndex:'2147483647',
+      display:'flex', visibility:'visible', opacity:'1', pointerEvents:'auto',
+      transform:'none', margin:'0', width:'auto', minWidth:'112px',
+      height:'44px', padding:'0 13px', borderRadius:'24px',
+      alignItems:'center', justifyContent:'center', whiteSpace:'nowrap',
+      fontSize:'14px', color:'#fff', background:'#ff2daa',
+      boxShadow:'0 0 12px #ff2daa88'
+    };
+    for (const [k,v] of Object.entries(css)) b.style.setProperty(k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),v,'important');
+    b.hidden = false;
+    b.removeAttribute('hidden');
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',place,{once:true});
+  else place();
+  window.addEventListener('pageshow',place);
+})();
+</script>
+</body></html>
