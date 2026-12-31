@@ -481,27 +481,25 @@ const b=el('button',d.querySelector('footer'),'','الرئيسية');d.getElemen
 </script>
 <script id="SHOSHO_FIXED_SONGS_FINAL">
 (()=> {
-  const place = () => {
-    const b = document.querySelector('[aria-label="افتحي قسم أغانينا"]');
-    if (!b) return;
-    document.body.appendChild(b);
-    const css = {
-      position:'fixed', top:'calc(env(safe-area-inset-top) + 10px)',
-      left:'12px', right:'auto', bottom:'auto', zIndex:'2147483647',
-      display:'flex', visibility:'visible', opacity:'1', pointerEvents:'auto',
-      transform:'none', margin:'0', width:'auto', minWidth:'112px',
-      height:'44px', padding:'0 13px', borderRadius:'24px',
-      alignItems:'center', justifyContent:'center', whiteSpace:'nowrap',
-      fontSize:'14px', color:'#fff', background:'#ff2daa',
-      boxShadow:'0 0 12px #ff2daa88'
-    };
-    for (const [k,v] of Object.entries(css)) b.style.setProperty(k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),v,'important');
-    b.hidden = false;
-    b.removeAttribute('hidden');
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',place,{once:true});
-  else place();
-  window.addEventListener('pageshow',place);
+  function mount(){
+    let b=document.getElementById('shosho-songs-fixed');
+    if(!b){
+      b=document.createElement('button');
+      b.id='shosho-songs-fixed';
+      b.type='button';
+      b.textContent='🎵 أغانينا';
+      b.addEventListener('click',()=>{
+        const i=window.S?.findIndex(q=>q[0]==='أغانينا ♡') ?? -1;
+        if(i>=0 && typeof window.go==='function') window.go(i);
+      });
+      document.body.appendChild(b);
+    }
+    const css={position:'fixed',top:'calc(env(safe-area-inset-top) + 10px)',left:'12px',right:'auto',bottom:'auto',zIndex:'2147483647',display:'flex',visibility:'visible',opacity:'1',pointerEvents:'auto',transform:'none',margin:'0',width:'auto',minWidth:'112px',height:'44px',padding:'0 13px',borderRadius:'24px',alignItems:'center',justifyContent:'center',whiteSpace:'nowrap',fontSize:'14px',fontFamily:'inherit',fontWeight:'700',color:'#fff',background:'#ff2daa',border:'1px solid #ffffff66',boxShadow:'0 0 12px #ff2daa88'};
+    for(const [k,v] of Object.entries(css)) b.style.setProperty(k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),v,'important');
+    b.hidden=false;b.removeAttribute('hidden');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount,{once:true}); else mount();
+  window.addEventListener('pageshow',mount);
 })();
 </script>
 </body></html>
