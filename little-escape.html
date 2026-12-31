@@ -485,4 +485,58 @@ let px=0,p=0,t=0;o.onpointermove=e=>px=e.clientX/innerWidth-.5;
  H3.map(([x,y,z,i,j,k])=>{const q=open+intro*3;x+=(i-.5)*40*q;y+=(j-.5)*55*q;z+=(k-.5)*40*q;return[x*Math.cos(a)-z*Math.sin(a),y,x*Math.sin(a)+z*Math.cos(a),i]}).sort((m,n)=>m[2]-n[2]).forEach(([x,y,z,i])=>{const f=60/(60-z),r=u*(.75+i*.8)*f;g.globalAlpha=Math.min(1,.65+z/40);g.drawImage(sp,W/2+x*u*f-r,H*.38+y*u*f-r,r*2,r*2)});
  requestAnimationFrame(f)})();
 })();
-</script></body></html>
+</script><script id="SHOSHO_YOUTUBE_30">(()=> {
+  const songs=[["Meant to Be","S9kvf-gIyNM",0],["Only You","S9kvf-gIyNM",258],["Hold Me Closer","S9kvf-gIyNM",538],["Stay Tonight","S9kvf-gIyNM",821],["Feel Like Home","S9kvf-gIyNM",1089],["My Everything","S9kvf-gIyNM",1330],["Call It Love","S9kvf-gIyNM",1652],["Our Forever","S9kvf-gIyNM",1879],["Wherever You Are","S9kvf-gIyNM",2124],["More Than Words","S9kvf-gIyNM",2399],["Back to You","S9kvf-gIyNM",2677],["Only Us","S9kvf-gIyNM",2944],["Where You Are","S9kvf-gIyNM",3189],["Home Is You","S9kvf-gIyNM",3484],["يا ليل خليني معاك","KkB68yfYDWQ",0],["حبيبي أنا بانتظارك","KkB68yfYDWQ",341],["روحي في هواك","KkB68yfYDWQ",659],["انت نور عيوني","KkB68yfYDWQ",961],["قلبي ما ينساك","KkB68yfYDWQ",1239],["بعدك في أحلامي","KkB68yfYDWQ",1535],["حبك ساكن فيا","KkB68yfYDWQ",1812],["ما بيننا سكون","KkB68yfYDWQ",2084],["يا روحي لا تغيبي","KkB68yfYDWQ",2336],["حب لا ينتهي","KkB68yfYDWQ",2594],["My Only Love","mal1MHWel8M",0],["Everyday I Love You","mal1MHWel8M",198],["My Heart Is Yours","mal1MHWel8M",425],["I Found You","mal1MHWel8M",679],["Can't Stop Loving You","mal1MHWel8M",883],["Closer To You","mal1MHWel8M",1274]];
+  if(songs.length!==30) throw new Error('Expected 30 songs');
+  const style=document.createElement('style');
+  style.id='shosho-youtube-style';
+  style.textContent=`
+    #shoshoYTBtn{flex:0 0 auto;min-width:72px;height:44px;padding:6px 10px;border-radius:13px;font:700 14px Tajawal,sans-serif;white-space:nowrap}
+    #shoshoYTModal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:12px;background:#050414e8;backdrop-filter:blur(8px)}
+    #shoshoYTModal.open{display:flex}
+    #shoshoYTPanel{width:min(100%,520px);max-height:90dvh;display:flex;flex-direction:column;gap:10px;overflow:hidden;padding:13px;border:1px solid #ff2daa;border-radius:20px;background:linear-gradient(145deg,#171039,#07091d);box-shadow:0 0 28px #ff2daa66;color:#fff}
+    #shoshoYTHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    #shoshoYTHead strong{font:700 18px Tajawal,sans-serif;text-shadow:0 0 10px #ff2daa}
+    #shoshoYTClose{min-width:42px;width:42px;height:40px;padding:0}
+    #shoshoYTNow{min-height:24px;text-align:center;font:700 14px Tajawal,sans-serif;color:#c9f8ff}
+    #shoshoYTFrame{display:block;width:100%;height:195px;flex:0 0 195px;border:1px solid #28e6ff;border-radius:13px;background:#000}
+    #shoshoYTList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow:auto;overscroll-behavior:contain;padding:2px;min-height:0}
+    #shoshoYTList button{min-width:0;min-height:42px;padding:7px 8px;border-radius:10px;font:700 12px/1.45 Tajawal,sans-serif;overflow-wrap:anywhere}
+    #shoshoYTList button[aria-current=true]{border-color:#28e6ff;color:#fff;box-shadow:0 0 12px #28e6ff99}
+    @media(max-width:360px){#shoshoYTPanel{padding:9px;gap:8px}#shoshoYTFrame{height:170px;flex-basis:170px}#shoshoYTList{gap:5px}#shoshoYTList button{font-size:11px}}
+  `;
+  document.head.appendChild(style);
+  const footer=document.querySelector('footer');
+  if(!footer||document.getElementById('shoshoYTBtn')) return;
+  const launch=document.createElement('button');
+  launch.id='shoshoYTBtn';launch.type='button';launch.textContent='♫ الأغاني';
+  launch.setAttribute('aria-label','افتحي قائمة الأغاني على يوتيوب');
+  launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-expanded','false');
+  footer.appendChild(launch);
+  const modal=document.createElement('div');modal.id='shoshoYTModal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','أغانينا');
+  const panel=document.createElement('section');panel.id='shoshoYTPanel';
+  const head=document.createElement('div');head.id='shoshoYTHead';
+  const title=document.createElement('strong');title.textContent='أغانينا ♡';
+  const close=document.createElement('button');close.id='shoshoYTClose';close.type='button';close.textContent='✕';close.setAttribute('aria-label','إغلاق');
+  head.append(title,close);
+  const now=document.createElement('div');now.id='shoshoYTNow';now.textContent='اختاري أغنيتك يا شوشو ♡';
+  const frame=document.createElement('iframe');frame.id='shoshoYTFrame';frame.title='مشغل أغاني شوشو على يوتيوب';frame.allow='autoplay; encrypted-media; picture-in-picture; web-share';frame.allowFullscreen=true;
+  const list=document.createElement('div');list.id='shoshoYTList';
+  const buttons=[];
+  function play(i){
+    const [name,id,start]=songs[i];
+    now.textContent='♪ '+(i+1)+' / 30 — '+name;
+    frame.src='https://www.youtube-nocookie.com/embed/'+id+'?start='+start+'&autoplay=1&playsinline=1&rel=0';
+    buttons.forEach((b,k)=>b.setAttribute('aria-current',k===i?'true':'false'));
+  }
+  songs.forEach(([name],i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+name;
+    b.addEventListener('click',()=>play(i));list.appendChild(b);buttons.push(b);
+  });
+  function hide(){modal.classList.remove('open');launch.setAttribute('aria-expanded','false');frame.src='about:blank';}
+  launch.addEventListener('click',()=>{modal.classList.add('open');launch.setAttribute('aria-expanded','true');});
+  close.addEventListener('click',hide);
+  modal.addEventListener('click',e=>{if(e.target===modal)hide();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))hide();});
+  panel.append(head,now,frame,list);modal.appendChild(panel);document.body.appendChild(modal);
+})();</script></body></html>
