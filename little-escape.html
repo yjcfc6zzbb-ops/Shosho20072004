@@ -122,7 +122,8 @@ let ac,timer,k=0;const notes=[0,4,7,12,11,7,9,4,5,9,12,16,14,11,7,2];
 const mb=btn(document.querySelector('header'),'♪',()=>{if(timer){clearInterval(timer);timer=0;mb.style.opacity=.5;return}
  ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume();mb.style.opacity=1;
  timer=setInterval(()=>{if(!au.paused&&au.src)return;const q=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;q.type='sine';q.frequency.value=523.25*2**(notes[k++%16]/12);g.gain.setValueAtTime(.09,n);g.gain.exponentialRampToValueAtTime(.001,n+1.4);q.connect(g).connect(ac.destination);q.start();q.stop(n+1.5)},420)});
-mb.style.cssText='position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:12px;opacity:.5;border-radius:50%;width:40px;height:40px;padding:0';mb.setAttribute('aria-label','الموسيقى');
+mb.style.cssText='position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:12px;z-index:20;opacity:.75;border-radius:50%;width:42px;height:42px;min-width:42px;padding:0;margin:0;display:grid;place-items:center;box-shadow:0 0 12px #ff2daa88;';
+document.querySelector('header').style.paddingLeft='64px';mb.setAttribute('aria-label','الموسيقى');
 
 /* سر: خمس كبسات على العنوان */
 let taps=0;$('t').onclick=()=>{if(++taps%5)return;for(let i=0;i<8;i++)setTimeout(()=>burst(R()*innerWidth,R()*innerHeight*.7,60,7),i*180);say('لقيتي السر 🗝️\nفي محطة ما إلها اسم على الخريطة… هي قلبي، وإنتي ساكنة فيها.')};
