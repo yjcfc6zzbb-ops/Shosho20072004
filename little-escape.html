@@ -119,9 +119,9 @@ const go0=window.go;window.go=i=>{go0(i);burst(innerWidth/2,innerHeight*.45,70,8
 
 /* لحن صندوق موسيقى أصلي يعزفه المتصفح */
 let ac,timer,k=0;const notes=[0,4,7,12,11,7,9,4,5,9,12,16,14,11,7,2];
-const mb=btn(document.querySelector('header'),'🎵 أغانينا',()=>{const n=S.findIndex(q=>q[0]==='أغانينا ♡');if(n>=0)window.go(n)});
+const mb=btn(document.body,'🎵 أغانينا',()=>{const n=S.findIndex(q=>q[0]==='أغانينا ♡');if(n>=0)window.go(n)});
 mb.style.cssText='position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:12px;z-index:20;opacity:1;border-radius:24px;width:auto;min-width:112px;height:44px;padding:0 13px;margin:0;display:flex;align-items:center;justify-content:center;font-size:14px;white-space:nowrap;box-shadow:0 0 12px #ff2daa88;';
-document.querySelector('header').style.paddingLeft='140px';mb.setAttribute('aria-label','افتحي قسم أغانينا');
+mb.setAttribute('aria-label','افتحي قسم أغانينا');
 
 /* سر: خمس كبسات على العنوان */
 let taps=0;$('t').onclick=()=>{if(++taps%5)return;for(let i=0;i<8;i++)setTimeout(()=>burst(R()*innerWidth,R()*innerHeight*.7,60,7),i*180);say('لقيتي السر 🗝️\nفي محطة ما إلها اسم على الخريطة… هي قلبي، وإنتي ساكنة فيها.')};
